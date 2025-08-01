@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日志监控系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📊 日志监控系统</h1>
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot"></span>
+                <span class="status-text">连接中...</span>
+            </div>
+        </header>
+
+        <div class="controls">
+            <select class="filter-select" id="levelFilter" onchange="filterLogs()">
+                <option value="all">全部级别</option>
+                <option value="info">信息</option>
+                <option value="warning">警告</option>
+                <option value="error">错误</option>
+                <option value="success">成功</option>
+            </select>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">总计</span>
+                <span class="stat-value" id="totalCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">错误</span>
+                <span class="stat-value error" id="errorCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">警告</span>
+                <span class="stat-value warning" id="warningCount">0</span>
+            </div>
+        </div>
+
+        <div class="log-container" id="logContainer">
+            <div class="log-placeholder">
+                <div class="placeholder-icon">📝</div>
+                <p>等待日志数据...</p>
+                <small>脚本推送的日志将在这里显示</small>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
